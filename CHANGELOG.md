@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/dedsxc/mcp-frigate/compare/frigate-mcp-0.1.0...frigate-mcp-1.0.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* align server with MCP best practices ([#81](https://github.com/dedsxc/mcp-frigate/issues/81))
+
+### Features
+
+* align server with MCP best practices ([#81](https://github.com/dedsxc/mcp-frigate/issues/81)) ([ee53ce8](https://github.com/dedsxc/mcp-frigate/commit/ee53ce8880b677a123899428fce0cf317c0f7614))
+
 ## [0.1.0](https://github.com/dedsxc/mcp-frigate/compare/frigate-mcp-0.0.1...frigate-mcp-0.1.0) (2026-11-02)
 
 

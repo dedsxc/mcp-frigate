@@ -387,6 +387,44 @@ async def frigate_get_config() -> dict[str, Any]:
     }
 
 
+# Camera config sections that are safe to expose. This is an allowlist on purpose:
+# the camera config holds RTSP credentials (ffmpeg.inputs) and the global config
+# holds the MQTT password, so neither is ever returned.
+CAMERA_CONFIG_SECTIONS = (
+    "enabled",
+    "zones",
+    "objects",
+    "motion",
+    "detect",
+    "record",
+    "snapshots",
+    "review",
+)
+
+
+@mcp.tool(name="frigate_get_camera_config", annotations=READ_ONLY)
+async def frigate_get_camera_config(camera: CameraName) -> dict[str, Any]:
+    """
+    Get the detection-related configuration of one camera.
+
+    Args:
+        camera: Camera name as returned by frigate_list_cameras.
+
+    Returns:
+        Zones (coordinates, distances, speed_threshold, inertia, objects), object
+        filters and masks, motion masks, detect, record, snapshots and review
+        settings. Credentials (stream URLs, MQTT password) are never included.
+    """
+    cameras = (await _get_json("/config")).get("cameras", {})
+    if camera not in cameras:
+        raise ToolError(_camera_not_found(camera))
+    camera_config = cameras[camera]
+    return {
+        "camera": camera,
+        **{k: camera_config[k] for k in CAMERA_CONFIG_SECTIONS if k in camera_config},
+    }
+
+
 # ---------------------------------------------------------------------------
 # HTTP server: health check, optional bearer auth, entrypoints
 # ---------------------------------------------------------------------------

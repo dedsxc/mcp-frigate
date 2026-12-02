@@ -387,9 +387,9 @@ async def frigate_get_config() -> dict[str, Any]:
     }
 
 
-# Camera config sections that are safe to expose. This is an allowlist on purpose:
-# the camera config holds RTSP credentials (ffmpeg.inputs) and the global config
-# holds the MQTT password, so neither is ever returned.
+# Only the detection-related sections of a camera's config are returned. This is an
+# allowlist on purpose, as a precaution: the stream (ffmpeg) and MQTT settings are not
+# needed here, so they are never passed along.
 CAMERA_CONFIG_SECTIONS = (
     "enabled",
     "zones",

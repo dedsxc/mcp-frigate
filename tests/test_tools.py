@@ -16,6 +16,7 @@ EXPECTED_TOOLS = {
     "frigate_get_recordings",
     "frigate_get_stats",
     "frigate_get_config",
+    "frigate_get_camera_config",
 }
 
 
@@ -91,3 +92,40 @@ async def test_snapshot_returns_image():
 
     assert result.content[0].type == "image"
     assert result.content[0].mimeType == "image/jpeg"
+
+
+@respx.mock
+async def test_get_camera_config_returns_allowlisted_sections_only():
+    respx.get(f"{API}/config").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "mqtt": {"password": "SECRET_MQTT"},
+                "cameras": {
+                    "driveway": {
+                        "enabled": True,
+                        "ffmpeg": {"inputs": [{"path": "rtsp://u:SECRET_RTSP@h/s"}]},
+                        "zones": {"z": {"coordinates": "0,0,1,1"}},
+                        "objects": {"filters": {"car": {"mask": {"parking": {}}}}},
+                        "motion": {},
+                    }
+                },
+            },
+        )
+    )
+    async with Client(mcp) as client:
+        result = await client.call_tool("frigate_get_camera_config", {"camera": "driveway"})
+
+    data = result.data
+    assert set(data) == {"camera", "enabled", "zones", "objects", "motion"}
+    assert "SECRET" not in str(data)
+
+
+@respx.mock
+async def test_get_camera_config_unknown_camera():
+    respx.get(f"{API}/config").mock(
+        return_value=httpx.Response(200, json={"cameras": {"driveway": {}}})
+    )
+    async with Client(mcp) as client:
+        with pytest.raises(ToolError, match="not found"):
+            await client.call_tool("frigate_get_camera_config", {"camera": "nope"})

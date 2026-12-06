@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/dedsxc/mcp-frigate/compare/frigate-mcp-1.0.0...frigate-mcp-1.1.0) (2026-12-06)
+
+
+### Features
+
+* add frigate_get_camera_config tool ([#85](https://github.com/dedsxc/mcp-frigate/issues/85)) ([a0b4ce2](https://github.com/dedsxc/mcp-frigate/commit/a0b4ce2f90bb514f06afb71393b3c291cce81ea8))
+* Update python Docker tag to v3.15 ([#84](https://github.com/dedsxc/mcp-frigate/issues/84)) ([66dac63](https://github.com/dedsxc/mcp-frigate/commit/66dac633e5447f0411cc5713dd230b7924f3564d))
+
 ## [1.0.0](https://github.com/dedsxc/mcp-frigate/compare/frigate-mcp-0.1.0...frigate-mcp-1.0.0) (2026-11-30)
 
 

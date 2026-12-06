@@ -11,3 +11,10 @@ async def fresh_client():
     if server._client is not None:
         await server._client.aclose()
     server._client = None
+
+
+@pytest.fixture(autouse=True)
+def isolated_auth(monkeypatch):
+    """Start every test without HTTP auth; monkeypatch restores the originals on teardown."""
+    monkeypatch.setattr(server.config, "mcp_auth_token", None)
+    monkeypatch.setattr(server.mcp, "auth", None)

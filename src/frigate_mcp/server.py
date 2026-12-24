@@ -173,7 +173,8 @@ async def frigate_get_events(
     List recent detection events, newest first.
 
     Returns:
-        List of events with id, camera, label, start/end time, zones and thumbnail URL.
+        List of events with id, camera, label, score, start/end time, zones and
+        thumbnail URL.
         Use frigate_get_event with an id for full details.
     """
     params: dict[str, Any] = {"limit": limit}
@@ -188,6 +189,7 @@ async def frigate_get_events(
             "id": event.get("id"),
             "camera": event.get("camera"),
             "label": event.get("label"),
+            "score": (event.get("data") or {}).get("top_score", event.get("top_score")),
             "start_time": event.get("start_time"),
             "end_time": event.get("end_time"),
             "has_clip": event.get("has_clip", False),
@@ -267,7 +269,7 @@ async def frigate_get_event(
         "start_time": start,
         "end_time": end,
         "duration": (end - start) if end and start else None,
-        "score": event.get("top_score"),
+        "score": (event.get("data") or {}).get("top_score", event.get("top_score")),
         "zones": event.get("zones", []),
         "has_clip": event.get("has_clip", False),
         "has_snapshot": event.get("has_snapshot", False),

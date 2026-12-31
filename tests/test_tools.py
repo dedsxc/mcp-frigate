@@ -129,3 +129,27 @@ async def test_get_camera_config_unknown_camera():
     async with Client(mcp) as client:
         with pytest.raises(ToolError, match="not found"):
             await client.call_tool("frigate_get_camera_config", {"camera": "nope"})
+
+
+@respx.mock
+async def test_get_event_score_comes_from_data():
+    respx.get(f"{API}/events/abc").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "id": "abc",
+                "camera": "driveway",
+                "label": "person",
+                "start_time": 100.0,
+                "end_time": 107.0,
+                "zones": [],
+                "has_clip": False,
+                "has_snapshot": False,
+                "data": {"score": 0.909, "top_score": 0.835},
+            },
+        )
+    )
+    async with Client(mcp) as client:
+        result = await client.call_tool("frigate_get_event", {"event_id": "abc"})
+
+    assert result.structured_content["score"] == 0.835

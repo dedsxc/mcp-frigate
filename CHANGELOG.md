@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/dedsxc/mcp-frigate/compare/frigate-mcp-1.1.0...frigate-mcp-1.1.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* read event score from the data object ([#94](https://github.com/dedsxc/mcp-frigate/issues/94)) ([bcd5d9b](https://github.com/dedsxc/mcp-frigate/commit/bcd5d9bfb26725cc3bad904e368af84ec0387ab0))
+
 ## [1.1.0](https://github.com/dedsxc/mcp-frigate/compare/frigate-mcp-1.0.0...frigate-mcp-1.1.0) (2026-12-06)
 
 
